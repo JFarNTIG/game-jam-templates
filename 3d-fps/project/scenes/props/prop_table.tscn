@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://5qhyoqxi7mb5"]
+
+[ext_resource type="ArrayMesh" uid="uid://rcs7rybppf43" path="res://assets/models/table.obj" id="1_kgcel"]
+[ext_resource type="Texture2D" uid="uid://c7dda2axtm8ju" path="res://assets/textures/wood.jpg" id="2_tc7ch"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vh8ge"]
+albedo_texture = ExtResource("2_tc7ch")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_kgcel"]
+points = PackedVector3Array(0.738289, 0.973112, 1.585133, -0.738289, 0.973112, 1.585133, 0.738289, 0.8754955, 1.585133, 0.738289, 0.973112, -1.585133, -0.738289, 0.8754955, 1.585133, -0.738289, 0.973112, -1.585133, 0.6418836, 0.00208, 1.5475839, 0.6764276, 0.00208, 1.5333091, 0.69073665, 0.00208, 1.4988631, 0.738289, 0.8754955, -1.585133, -0.6910258, 0.00208, 1.4988631, -0.67671674, 0.00208, 1.5333091, -0.64202815, 0.00208, 1.5475839, -0.738289, 0.8754955, -1.585133, 0.69073665, 0.00208, -1.4991733, 0.6764276, 0.00208, -1.5336193, 0.6418836, 0.00208, -1.5482044, -0.6910258, 0.00208, -1.4991733, -0.64202815, 0.00208, -1.5482044, -0.67671674, 0.00208, -1.5336193)
+
+[node name="PropTable" type="RigidBody3D"]
+mass = 10.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_kgcel")
+surface_material_override/0 = SubResource("StandardMaterial3D_vh8ge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_kgcel")

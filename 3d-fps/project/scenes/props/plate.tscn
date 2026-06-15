@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://d0eisgacc73ki"]
+
+[ext_resource type="ArrayMesh" uid="uid://cfafuydb0bgl1" path="res://assets/models/plate.obj" id="1_s5yhh"]
+[ext_resource type="Texture2D" uid="uid://c7iesif3upcx6" path="res://assets/models/porcelain.jpg" id="2_uw33f"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4jty"]
+albedo_texture = ExtResource("2_uw33f")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_s5yhh"]
+points = PackedVector3Array(0.34140524, 0.15017766, 1.3238817, -1.1103697, -0.020625293, 0.25605392, 1.1103697, -0.020625293, 0.25605392, 1.195721, 0.15017766, -0.68307805, -1.3238817, 0.15017766, -0.34140524, -0.5123754, -0.020625293, 1.0250183, -1.0675603, 0.15017766, 0.8540482, 0.5977267, -0.020625293, -0.98220897, -0.7686969, -0.020625293, -0.8540482, -0.042541876, 0.15017766, -1.3664236, 1.195721, 0.15017766, 0.68307805, 0.5977267, -0.020625293, 0.98220897, -0.68307805, 0.15017766, -1.195721, -0.34140524, 0.15017766, 1.3238817, 1.0250183, -0.020625293, -0.5123754, 1.3664236, 0.15017766, -0.042541876, 0.68307805, 0.15017766, -1.195721, -0.25605392, -0.020625293, -1.1103697, 0.25605392, -0.020625293, 1.1103697, -1.3238817, 0.15017766, 0.34140524, -1.1103697, -0.020625293, -0.25605392, -1.1415437, 0.10555016, -0.69299805, -0.98220897, -0.020625293, 0.5977267, 0.8540482, 0.15017766, 1.0675603, 0.8540482, -0.020625293, 0.7686969, 0.25605392, -0.020625293, -1.1103697, -0.69299805, 0.10555016, 1.1415437, 1.0177544, 0.10549273, -0.8550157, -0.1642885, 0.10588049, 1.3150805, -1.3150805, 0.10588049, -0.1642885, 1.1103697, -0.020625293, -0.25605392, 0.40866053, 0.10564864, -1.2669501)
+
+[node name="Plate" type="RigidBody3D"]
+mass = 0.5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.16640827, 0, 0, 0, 0.16640827, 0, 0, 0, 0.16640827, 0, 0.00044513098, 0)
+mesh = ExtResource("1_s5yhh")
+surface_material_override/0 = SubResource("StandardMaterial3D_g4jty")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.17844151, 0, 0, 0, 0.17844151, 0, 0, 0, 0.17844151, 0, -0.006331723, 0)
+shape = SubResource("ConvexPolygonShape3D_s5yhh")

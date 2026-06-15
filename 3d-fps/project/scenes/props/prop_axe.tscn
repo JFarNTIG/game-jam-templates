@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://ch4d1vioaoh7t"]
+
+[ext_resource type="ArrayMesh" uid="uid://b8pi7rpjw50yh" path="res://assets/models/axe1.obj" id="1_a0ntt"]
+[ext_resource type="Texture2D" uid="uid://4m3bedf4l6m5" path="res://assets/models/AxeTex.png" id="2_kwluh"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_a0ntt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6uqi0"]
+albedo_texture = ExtResource("2_kwluh")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_8uh7m"]
+points = PackedVector3Array(0, 0.5057702, 0.4975767, 0.3231421, 0.5057702, 0.37391663, 0, 0.61953306, 0.35834217, -0.32323158, 0.5057702, 0.37391663, 0, -0.5062094, 0.4975767, 0.457106, 0.5057702, -0.00017929077, 0.35848993, 0.61953306, -0.00017929077, 0.25352025, 0.61953306, 0.25337124, 0.3231421, -0.5062094, 0.37391663, 0, 0.7310319, -2.684573, -0.25360972, 0.61953306, 0.25337124, -0.35857943, 0.61953306, -0.00017929077, -0.457106, 0.5057702, -0.00017929077, -0.32323158, -0.5062094, 0.37391663, 0, -5.05106, 0.35834217, 0.457106, -0.5062094, -0.00017929077, 0.25352025, -5.05106, 0.25337124, 0.35848993, -5.05106, -0.00017929077, 0, -0.7314706, -2.684573, -0.457106, -0.5062094, -0.00017929077, -0.35857943, -5.05106, -0.00017929077, -0.25360972, -5.05106, 0.25337124, 0.25352025, -5.05106, -0.25372958, 0, -5.05106, -0.3587005, -0.25360972, -5.05106, -0.25372958)
+
+[node name="PropAxe" type="RigidBody3D"]
+mass = 5.0
+physics_material_override = SubResource("PhysicsMaterial_a0ntt")
+
+[node name="Axe1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.09746018, 0, 0, 0, 0.09746018, 0, 0, 0, 0.09746018, 0, 0, 0.018149644)
+mesh = ExtResource("1_a0ntt")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_6uqi0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.09746018, 0, 0, 0, 0.09746018, 0, 0, 0, 0.09746018, 0, 0, 0.018149644)
+shape = SubResource("ConvexPolygonShape3D_8uh7m")

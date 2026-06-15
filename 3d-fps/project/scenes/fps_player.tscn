@@ -1,0 +1,61 @@
+[gd_scene load_steps=10 format=3 uid="uid://dpnhythc3l3fj"]
+
+[ext_resource type="Script" uid="uid://bpvgri4xredym" path="res://scripts/fps_player.gd" id="1_0yo81"]
+[ext_resource type="Texture2D" uid="uid://dauvnuuiiicj5" path="res://assets/textures/GunTex.png" id="2_3fiw5"]
+[ext_resource type="ArrayMesh" uid="uid://dr0tx6uvyn132" path="res://assets/models/rifle1.obj" id="2_abyao"]
+[ext_resource type="Texture2D" uid="uid://c4nlq48vey8al" path="res://assets/effects/StarExplosion.png" id="4_ra7vv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ra7vv"]
+albedo_texture = ExtResource("2_3fiw5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_m2gsw"]
+inherit_velocity_ratio = 1.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5011v"]
+transparency = 1
+shading_mode = 0
+disable_ambient_light = true
+disable_fog = true
+disable_specular_occlusion = true
+albedo_texture = ExtResource("4_ra7vv")
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="QuadMesh_3fiw5"]
+material = SubResource("StandardMaterial3D_5011v")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0yo81"]
+size = Vector3(0.75, 2, 0.75)
+
+[node name="FpsPlayer" type="CharacterBody3D"]
+axis_lock_angular_x = true
+axis_lock_angular_z = true
+script = ExtResource("1_0yo81")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+current = true
+
+[node name="Rifle1" type="MeshInstance3D" parent="Camera3D"]
+transform = Transform3D(-0.34889552, 0, -0.027783427, 0, 0.35, 0, 0.027783427, 0, -0.34889552, 0.5605516, -0.36597943, -0.9590025)
+material_override = SubResource("StandardMaterial3D_ra7vv")
+mesh = ExtResource("2_abyao")
+skeleton = NodePath("../..")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Camera3D/Rifle1"]
+transform = Transform3D(0.9999999, 0, -2.9802322e-08, 0, 0.9999995, 0, 2.9802322e-08, 0, 0.9999999, -0.013011694, 0.24261427, 2.5172317)
+emitting = false
+amount = 1
+lifetime = 0.05
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_m2gsw")
+draw_pass_1 = SubResource("QuadMesh_3fiw5")
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D"]
+target_position = Vector3(0, 0, -1000)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_0yo81")

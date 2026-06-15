@@ -1,0 +1,95 @@
+[gd_scene load_steps=12 format=3 uid="uid://b6vf1aji6dy38"]
+
+[ext_resource type="PackedScene" uid="uid://ch4d1vioaoh7t" path="res://scenes/props/prop_axe.tscn" id="1_at5dv"]
+[ext_resource type="Texture2D" uid="uid://dgadf7kawe2wl" path="res://assets/models/grass.jpg" id="2_jcd4p"]
+[ext_resource type="PackedScene" uid="uid://dpnhythc3l3fj" path="res://scenes/fps_player.tscn" id="3_uacia"]
+[ext_resource type="PackedScene" uid="uid://me1p1ii2el8p" path="res://scenes/BulletImpact.tscn" id="4_yk7ts"]
+[ext_resource type="PackedScene" uid="uid://5qhyoqxi7mb5" path="res://scenes/props/prop_table.tscn" id="5_ajshl"]
+[ext_resource type="PackedScene" uid="uid://d0eisgacc73ki" path="res://scenes/props/plate.tscn" id="6_ghpyy"]
+[ext_resource type="Texture2D" uid="uid://jmwirk682hxl" path="res://assets/textures/Crosshair 1.png" id="7_44saj"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8uh7m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mf4mk"]
+size = Vector3(100, 10, 100)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ppyta"]
+size = Vector2(100, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8uh7m"]
+albedo_texture = ExtResource("2_jcd4p")
+uv1_scale = Vector3(40, 40, 40)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="PropAxe" parent="." instance=ExtResource("1_at5dv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21371388, 14.401412, -0.33087623)
+
+[node name="PropAxe2" parent="." instance=ExtResource("1_at5dv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.401412, 0)
+
+[node name="PropAxe3" parent="." instance=ExtResource("1_at5dv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34782648, 14.2638445, 0.5336156)
+
+[node name="PropAxe4" parent="." instance=ExtResource("1_at5dv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.443506, 0.41374612)
+
+[node name="PropAxe5" parent="." instance=ExtResource("1_at5dv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20992374, 14.3249855, -0.61541677)
+
+[node name="PropAxe6" parent="." instance=ExtResource("1_at5dv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6221248, 15.005951, -0.26938426)
+mass = 2.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9068308, 0.40704694, 0.10941065, 0, -0.2595777, 0.9657223, 0.42149493, -0.8757467, -0.23539305, 0, 0, 0)
+shadow_enabled = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_8uh7m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+shape = SubResource("BoxShape3D_mf4mk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+mesh = SubResource("PlaneMesh_ppyta")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_8uh7m")
+
+[node name="FpsPlayer" parent="." instance=ExtResource("3_uacia")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 15)
+impact_scene = ExtResource("4_yk7ts")
+
+[node name="PropTable" parent="." instance=ExtResource("5_ajshl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1187649, 0, 0.09414196)
+
+[node name="PropAxe7" parent="." instance=ExtResource("1_at5dv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.068915, 1.4653894, -0.18097782)
+
+[node name="Plate" parent="." instance=ExtResource("6_ghpyy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6865587, 0.97311187, 0.073229074)
+
+[node name="Plate2" parent="." instance=ExtResource("6_ghpyy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5575404, 0.97311187, -7.9631805e-05)
+
+[node name="Plate3" parent="." instance=ExtResource("6_ghpyy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7833853, 0.97311187, -0.8544363)
+
+[node name="Plate4" parent="." instance=ExtResource("6_ghpyy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1377392, 0.97311175, 1.0561938)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_44saj")
+expand_mode = 1
